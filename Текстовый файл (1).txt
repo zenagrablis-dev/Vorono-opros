@@ -1,0 +1,318 @@
+// ==========================================
+// ДАТА ЗАПУСКА ТЕСТА
+// ==========================================
+
+// Легко меняется:
+const launchDate = new Date("2026-05-11T00:00:00");
+
+// ==========================================
+// ВОПРОСЫ
+// ==========================================
+
+const questions = [
+  {
+    question:
+      "Когда в исторических документах впервые упоминается местечко Блотно?",
+    image: "images/Voronovo1.jpg",
+    answers: ["1536 г.", "1612 г.", "1701 г.", "1498 г."],
+    correctAnswer: "1536 г."
+  },
+
+  {
+    question: "Когда и благодаря кому местечко Блотно изменило своё название?",
+    image: "images/Voronovo2.jpg",
+    answers: [
+      "В XVII веке князь Радзивилл переименовал местечко",
+      "В XVIII веке Ян Сципион подарил земли Верене Фирлей",
+      "В XIX веке название изменили после строительства железной дороги",
+      "В XVI веке название дали в честь Боны Сфорцы"
+    ],
+    correctAnswer: "В XVIII веке Ян Сципион подарил земли Верене Фирлей"
+  },
+
+  {
+    question:
+      "Центром местечка Вороново в начале ХХ в. была мощеная камнем площадь. Какой памятник деревянного зодчества находился там до 1967г",
+    image: "images/Voronovo3.jpg",
+    answers: [
+      "Старинная часовня XVIII века",
+      "Деревянная ратуша",
+      "Православная церковь Святого Николая",
+      "Костел св. Симона и Иуды Тадеуша"
+    ],
+    correctAnswer: "Костел св. Симона и Иуды Тадеуша"
+  },
+
+  {
+    question:
+      "На север от центральной площади местечка начиналась улица Виленская. Как сегодня называется эта улица? Что находилось в конце этой улицы?",
+    answers: [
+      "Улица Советская, мельница",
+      "Улица Октябрьская, рынок",
+      "Улица Юбилейная, костёл",
+      "Улица Лидская, почта"
+    ],
+    correctAnswer: "Улица Советская, мельница"
+  },
+
+  {
+    question:
+      "В начале улицы Виленской до 2016г. стояло двухэтажное здание. Что в нем располагалось в начале ХХ в.?",
+    image: "images/Voronovo4.jpg",
+    answers: ["Школа", "Аптека", "Постоялый двор", "Почтовое отделение"],
+    correctAnswer: "Постоялый двор"
+  },
+
+  {
+    question: "Как сегодня называется улица Эйшишская?",
+    image: "images/eyshishskaya.jpg",
+    answers: [
+      "Улица Октябрьская",
+      "Улица Советская",
+      "Улица Юбилейная",
+      "Улица Литовчика"
+    ],
+    correctAnswer: "Улица Октябрьская"
+  },
+
+  {
+    question: "Что находилось на улице Эйшишской до 1938 года?",
+    image: "images/Voronovo5.jpg",
+    answers: [
+      "Мельница и рынок",
+      "Синагога и старое еврейское кладбище",
+      "Костёл и школа",
+      "Ратуша и почта"
+    ],
+    correctAnswer: "Синагога и старое еврейское кладбище"
+  },
+
+  {
+    question:
+      "Какой важный объект социально-экономической жизни местечка находился на месте современного городского стадиона?",
+    image: "images/Voronovo6.jpg",
+    answers: ["Рынок", "Казармы", "Парк", "Мельница"],
+    correctAnswer: "Рынок"
+  },
+
+  {
+    question: "В южном направлении от центральной площади проходила улица Лидская. Укажите ее современное название.",
+    image: "images/voronovo8.jpg",
+    answers: [
+      "Улица Советская",
+      "Улица Литовчика",
+      "Улица Комунальная",
+      "Улица Лидская"
+    ],
+    correctAnswer: "Улица Советская"
+  },
+
+  {
+    question: "Что соединяет подземный ход под улицей Советской?",
+    image: "images/voronovo7.jpg",
+    answers: [
+      "Рынок и магазин",
+      "Костёл и рынок",
+      "Здания по правой стороне улицы и угловой дом",
+      "Школу и почту"
+    ],
+    correctAnswer: "Здания по правой стороне улицы и угловой дом"
+  }
+  {
+    question: "Что располагалось в начале улицы Германишская в начале ХХв?.",
+    image: "images/voronovo8.jpg",
+    answers: [
+      "Мельница, принадлежавшая еврею Виленскому",
+      "Пастбище",
+      "Водонапорная башня",
+      "Школа"
+    ],
+    correctAnswer: "Мельница, принадлежавшая еврею Виленскому"
+  },
+];
+
+// ==========================================
+// ЭЛЕМЕНТЫ
+// ==========================================
+
+const countdownScreen = document.getElementById("countdown-screen");
+const quizScreen = document.getElementById("quiz-screen");
+const resultScreen = document.getElementById("result-screen");
+
+const countdown = document.getElementById("countdown");
+
+const questionImage = document.getElementById("question-image");
+const questionText = document.getElementById("question-text");
+const answersContainer = document.getElementById("answers-container");
+
+const nextBtn = document.getElementById("next-btn");
+
+const progressBar = document.getElementById("progress-bar");
+const questionNumber = document.getElementById("question-number");
+
+const correctCount = document.getElementById("correct-count");
+const percentage = document.getElementById("percentage");
+
+const restartBtn = document.getElementById("restart-btn");
+
+// ==========================================
+// ПЕРЕМЕННЫЕ
+// ==========================================
+
+let currentQuestion = 0;
+let score = 0;
+
+// ==========================================
+// ТАЙМЕР ДО ЗАПУСКА
+// ==========================================
+
+function updateCountdown() {
+  const now = new Date().getTime();
+  const distance = launchDate - now;
+
+  if (distance <= 0) {
+    clearInterval(timerInterval);
+
+    countdownScreen.classList.add("hidden");
+    quizScreen.classList.remove("hidden");
+
+    loadQuestion();
+
+    return;
+  }
+
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+
+  const hours = Math.floor(
+    (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+  );
+
+  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+  countdown.innerHTML = `${days}д ${hours}ч ${minutes}м ${seconds}с`;
+}
+
+const timerInterval = setInterval(updateCountdown, 1000);
+
+updateCountdown();
+
+// ==========================================
+// ЗАГРУЗКА ВОПРОСА
+// ==========================================
+
+function loadQuestion() {
+  nextBtn.disabled = true;
+
+  const q = questions[currentQuestion];
+
+  questionImage.src = q.image;
+  questionText.textContent = q.question;
+
+  questionNumber.textContent = `Вопрос ${currentQuestion + 1} / ${
+    questions.length
+  }`;
+
+  const progress = (currentQuestion / questions.length) * 100;
+
+  progressBar.style.width = `${progress}%`;
+
+  answersContainer.innerHTML = "";
+
+  q.answers.forEach((answer) => {
+    const button = document.createElement("button");
+
+    button.classList.add("answer-btn");
+
+    button.innerHTML = `<span>${answer}</span>`;
+
+    button.addEventListener("click", () => {
+      checkAnswer(button, answer);
+    });
+
+    answersContainer.appendChild(button);
+  });
+}
+
+// ==========================================
+// ПРОВЕРКА ОТВЕТА
+// ==========================================
+
+function checkAnswer(button, selectedAnswer) {
+  const q = questions[currentQuestion];
+
+  const allButtons = document.querySelectorAll(".answer-btn");
+
+  allButtons.forEach((btn) => {
+    btn.disabled = true;
+  });
+
+  if (selectedAnswer === q.correctAnswer) {
+    score++;
+
+    button.classList.add("correct");
+
+    button.innerHTML += `<span class="icon">✔</span>`;
+  } else {
+    button.classList.add("wrong");
+
+    button.innerHTML += `<span class="icon">✖</span>`;
+
+    allButtons.forEach((btn) => {
+      if (btn.textContent.trim() === q.correctAnswer) {
+        btn.classList.add("correct");
+
+        btn.innerHTML += `<span class="icon">✔</span>`;
+      }
+    });
+  }
+
+  nextBtn.disabled = false;
+}
+
+// ==========================================
+// СЛЕДУЮЩИЙ ВОПРОС
+// ==========================================
+
+nextBtn.addEventListener("click", () => {
+  currentQuestion++;
+
+  if (currentQuestion < questions.length) {
+    loadQuestion();
+  } else {
+    showResults();
+  }
+});
+
+// ==========================================
+// РЕЗУЛЬТАТЫ
+// ==========================================
+
+function showResults() {
+  quizScreen.classList.add("hidden");
+
+  resultScreen.classList.remove("hidden");
+
+  correctCount.textContent = `${score} / ${questions.length}`;
+
+  const resultPercent = Math.round((score / questions.length) * 100);
+
+  percentage.textContent = `${resultPercent}%`;
+
+  progressBar.style.width = `100%`;
+}
+
+// ==========================================
+// ПЕРЕЗАПУСК
+// ==========================================
+
+restartBtn.addEventListener("click", () => {
+  currentQuestion = 0;
+  score = 0;
+
+  resultScreen.classList.add("hidden");
+  quizScreen.classList.remove("hidden");
+
+  loadQuestion();
+});

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Онлайн Викторина</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <div class="background-glow"></div>
+
+  <div class="container">
+
+    <!-- Экран ожидания -->
+    <div id="countdown-screen" class="card active">
+      <h1>Викторина скоро начнётся</h1>
+
+      <p class="launch-text">
+        Доступ откроется автоматически
+      </p>
+
+      <div id="countdown" class="countdown">
+        00:00:00
+      </div>
+    </div>
+
+    <!-- Экран викторины -->
+    <div id="quiz-screen" class="card hidden">
+
+      <div class="top-bar">
+        <div id="question-number">
+          Вопрос 1 / 10
+        </div>
+
+        <div class="progress-container">
+          <div id="progress-bar"></div>
+        </div>
+      </div>
+
+      <div class="image-wrapper">
+        <img id="question-image" src="" alt="Question Image">
+      </div>
+
+      <h2 id="question-text"></h2>
+
+      <div id="answers-container" class="answers-container"></div>
+
+      <div class="bottom-controls">
+        <button id="next-btn" disabled>
+          Следующий вопрос
+        </button>
+      </div>
+    </div>
+
+    <!-- Экран результата -->
+    <div id="result-screen" class="card hidden">
+
+      <h1>Тест завершён</h1>
+
+      <div class="result-box">
+        <p>Правильных ответов:</p>
+        <h2 id="correct-count">0 / 10</h2>
+
+        <p>Процент правильных ответов:</p>
+        <h2 id="percentage">0%</h2>
+      </div>
+
+      <button id="restart-btn">
+        Пройти снова
+      </button>
+
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
